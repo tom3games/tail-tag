@@ -169,3 +169,13 @@ button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touc
 .tm-adlift .rank-big{font-size:40px}
 .tm-adlift #podium{max-height:190px}
 .tm-adlift #result.play .rank-big,.tm-adlift #result.play #podium{animation:none}
+.startRow{display:flex;gap:10px;align-items:center;width:100%}
+.startRow>:first-child{flex:1;min-width:0}
+#btnHow{flex:0 0 58px;width:58px;height:58px;min-height:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#btnHow svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-height:720px){#btnHow{flex-basis:50px;width:50px;height:50px}}
+.startRow>#btnStart,.startRow>.go,.startRow>.cta{width:auto;flex:1;min-width:0}
+#btnHow{border:2px solid rgba(255,255,255,.85);background:rgba(0,0,0,.32);color:#fff;text-decoration:none;box-shadow:none}
+@media (max-height:720px) and (orientation:portrait){#title .sub{display:none}}
+@media (max-height:720px) and (orientation:portrait){#title .foot{margin-top:4px}}
+@media (max-height:720px) and (orientation:portrait){#title{padding-bottom:max(8px,calc(env(safe-area-inset-bottom) + var(--inapp-bot,0px) + 8px))}}
