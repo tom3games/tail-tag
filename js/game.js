@@ -92,6 +92,7 @@ function applyLang() {
   for (const el of document.querySelectorAll('[data-t]')) { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v }
   $('howList').innerHTML = t('howItems').map((s, i) => `<li><i>${i + 1}</i><span>${s}</span></li>`).join('')
   $('howKeys').textContent = touchMode ? '' : t('keysPc')
+  $('btnPost').setAttribute('aria-label', t('post')); $('btnTitle').setAttribute('aria-label', t('toTitle'))
   $('btnMute').textContent = Snd.muted ? t('muteOff') : t('muteOn')
   buildLine()
 }
@@ -570,7 +571,6 @@ function drawPodium(cv, rk, myRank) {
   x.textAlign = 'left'; x.fillText(T[lang].logo, 18, 30)
   x.textAlign = 'right'; x.fillText('tom3games.github.io/tail-tag', W - 18, 30)
 }
-$('btnSave').onclick = () => { $('podium').toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'tail-tag-result.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000) }) }
 $('btnStart').onclick = () => startMatch()
 // 相手の強さ（既定は かんたん）
 function applyLevel() { for (const b of document.querySelectorAll('#level button')) { b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(b.dataset.lv === level)) } for (const b of document.querySelectorAll('#modeSel button')) { b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(b.dataset.md === gmode)) } }

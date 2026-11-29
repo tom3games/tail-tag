@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rampart+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
 </head>
 <body>
@@ -100,13 +100,12 @@
     <div class="res-line"><p id="verdict" class="verdict"></p><p id="stats" class="stats"></p></div>
   </div>
   <div class="result-actions">
-    <button id="btnAgain" class="go small" data-t="again"></button>
     <div class="row">
-      <button id="btnSave" class="mini" data-t="save"></button>
-      <a id="btnPost" class="mini" target="_blank" rel="noopener" data-t="post"></a>
-      <button id="btnTitle" class="mini" data-t="toTitle"></button>
+      <button id="btnAgain" class="go small" data-t="again"></button>
+      <a id="btnPost" class="xbtn" target="_blank" rel="noopener" aria-label="Xでポスト"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg></a>
     </div>
   </div>
+  <button id="btnTitle" class="homeIcon" type="button" aria-label="タイトルへ"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
 </section>
 
 <div id="boot" class="boot" style="--p:0"><div class="bt-scene" aria-hidden="true"><svg class="bt-line" viewBox="0 0 300 120"><path d="M6 20 Q150 48 294 20" fill="none" stroke="#e8e2d2" stroke-width="3"/><g class="bt-tw"><rect x="38" y="30" width="22" height="56" fill="#d8402c"/><rect x="38" y="38" width="22" height="4" fill="#fff" opacity=".85"/><rect x="38" y="76" width="22" height="4" fill="#fff" opacity=".85"/></g><g class="bt-tw"><rect x="98" y="38" width="22" height="56" fill="#2f6fd0"/><rect x="98" y="46" width="22" height="4" fill="#fff" opacity=".85"/><rect x="98" y="84" width="22" height="4" fill="#fff" opacity=".85"/></g><g class="bt-tw"><rect x="168" y="38" width="22" height="56" fill="#e8b021"/><rect x="168" y="46" width="22" height="4" fill="#fff" opacity=".85"/><rect x="168" y="84" width="22" height="4" fill="#fff" opacity=".85"/></g><g class="bt-tw"><rect x="232" y="30" width="22" height="56" fill="#3f9a52"/><rect x="232" y="38" width="22" height="4" fill="#fff" opacity=".85"/><rect x="232" y="76" width="22" height="4" fill="#fff" opacity=".85"/></g></svg></div><p class="bt-msg" data-t="loading">手ぬぐいを干しています</p><div class="bt-bar"><i></i></div></div>
@@ -136,7 +135,7 @@
 })();
 </script>
 <script src="sfx.js?v=13"></script>
-<script type="module" src="js/game.js?v=12"></script>
+<script type="module" src="js/game.js?v=13"></script>
 <script src="support.js?v=7" data-ja="手ぬぐい" data-en="a towel"></script>
 </body>
 </html>
