@@ -80,11 +80,45 @@ const T = {
     postText: (r, n) => `I placed ${r} in Tail Tag in the Sky (${n} towels)`
   }
 }
+
+// 韓国語（2026-12-02）。足りない鍵は t() が英語に落とす
+T.ko = {
+  logo: '공중 꼬리잡기', sub: '빌딩 골짜기에서 허리의 수건을 서로 빼앗는다',
+  lvHead: '상대의 강함', lvEasy: '쉬움', lvNormal: '보통', lvHard: '어려움',
+  modeHead: '룰', modeTag: '뺏기', modeFlee: '도망만',
+  fleeWin: '도망 성공', fleeLose: '전부 뺏겼다', fleeDown: '전부 뺏겼다…', hintFlee: '<small>요령</small>셋 다 나를 쫓아온다. 날아서 도망쳐',
+  statLeft: '남은 수', statLost: '뺏긴 수', postFlee: (n, ok) => ok ? `공중 꼬리잡기(도망만)에서 수건 ${n}개를 남기고 도망쳤다` : '공중 꼬리잡기(도망만)에서 전부 뺏겼다',
+  start: '시작', how: '게임 방법', lang: '한국', more: '다른 게임', muteOn: '소리 켬', muteOff: '소리 끔', loading: '수건을 널고 있어요',
+  howTitle: '게임 방법', ok: '알겠어',
+  howItems: [
+    '건물이나 전봇대를 <b>터치</b>하거나 <b>큰 버튼</b>으로 와이어. 한 번 더 누르면 놓는다. 공중에서 <b>땅을 탭</b>하면 땅에 걸려서 가속',
+    '상대에게 <b>뛰어들면</b> 수건을 1장 뺏을 수 있다',
+    '땅에 있으면 <b>빛나서 들킨다</b>. 전봇대의 수건은 공중에서만 뺏을 수 있다',
+    '길에는 <b>자동차</b>가 달린다. 치이면 2초 동안 어질어질(공중이면 맞지 않는다)'
+  ],
+  keysPc: 'PC: WASD・방향키로 이동　클릭으로 와이어(E도 가능)　Space로도 놓기・벽 차기　드래그로 둘러보기　벽에서는 WASD로 상하좌우',
+  credit: '소리: Kenney, rubberduck, artisticdude, poinl, Almitory 외(CC0). 캐릭터: KayKit(CC0)',
+  pause: '휴식', paused: '휴식 중', resume: '돌아가기', quit: '그만두기',
+  jump: '점프', tooFar: '닿지 않아',
+  hint1: '<small>요령</small>큰 버튼이나 빌딩을 터치해서 와이어', hint1Pc: '<small>요령</small>빌딩이나 전봇대를 클릭(또는 E)해서 와이어',
+  hint2: '<small>요령</small>빛나는 화살표의 상대에게 뛰어들어', hint3: '<small>요령</small>벽에서는 스틱으로 기어간다. 큰 버튼으로 놓기',
+  carMe: '자동차에 치였다! 어질어질…', carCpu: n => `${n}이(가) 자동차에 치였다`,
+  glowMe: '땅에 있으면 빛난다!', got: n => `${n}에게서 뺏었다`, lost: n => `${n}에게 뺏겼다`, pick: '전봇대의 수건을 가졌다', freeNew: '전봇대에 수건이 걸렸다',
+  cpuGot: (a, b) => `${a}이(가) ${b}에게서 뺏었다`, last30: '30초 남음', last10: '10초 남음', end: '거기까지',
+  ranks: ['우승', '2위', '3위', '4위'], again: '한 번 더', save: '이미지 저장', post: 'X에 포스트', toTitle: '타이틀',
+  tails: n => `${n}장`, resultHead: '결과 발표', statSteal: '빼앗음', statPick: '주움', statAir: '하늘에 있던 시간',
+  verdict: ['하늘의 왕', '잘 나는데', '조금 더 하늘로', '땅에 너무 오래 있었다'],
+  postText: (r, n) => `공중 꼬리잡기에서 ${r} (수건 ${n}장)`
+}
+const KO_NAMES = ['나', '하야테', '모모', '겐']
 let level = ['easy', 'normal', 'hard'].includes(store.get('tt.level')) ? store.get('tt.level') : 'easy'
 let gmode = store.get('tt.mode') === 'flee' ? 'flee' : 'tag'   // 取り合い／逃げるだけ
-let lang = store.get('tt.lang') || ((navigator.language || 'ja').startsWith('ja') ? 'ja' : 'en')
-const t = k => T[lang][k]
-const pname = i => COLORS[i].name[lang === 'ja' ? 0 : 1]
+const navL = (navigator.language || 'ja').slice(0, 2)
+const qLang = (new URLSearchParams(location.search).get('lang') || '').slice(0, 2)
+let lang = ['ja', 'en', 'ko'].includes(qLang) ? qLang : store.get('tt.lang') || (navL === 'ja' ? 'ja' : navL === 'ko' ? 'ko' : 'en')
+if (!T[lang]) lang = 'ja'
+const t = k => (T[lang][k] ?? T.en[k])
+const pname = i => lang === 'ko' ? KO_NAMES[i] : COLORS[i].name[lang === 'ja' ? 0 : 1]
 const touchMode = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
 document.body.classList.toggle('is-touch', touchMode)
 function applyLang() {
@@ -94,6 +128,9 @@ function applyLang() {
   $('howKeys').textContent = touchMode ? '' : t('keysPc')
   $('btnPost').setAttribute('aria-label', t('post')); $('btnTitle').setAttribute('aria-label', t('toTitle'))
   $('btnMute').textContent = Snd.muted ? t('muteOff') : t('muteOn')
+  $('btnHow').setAttribute('aria-label', ({ ja: '遊び方', en: 'How to play', ko: '게임 방법' })[lang])
+  $('btnLang').innerHTML = langBtnHtml(); document.querySelectorAll('#langMenu [data-l]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.l === lang)))
+  if (lang === 'ko' && document.fonts) document.fonts.load('700 20px "Gothic A1"', '가').catch(() => {})
   buildLine()
 }
 
@@ -543,7 +580,7 @@ function drawPodium(cv, rk, myRank) {
   for (let i = 0; i < 18; i++) { const bw = 30 + rnd() * 50, bh = 80 + rnd() * 200; x.fillRect(i * 42 - 10, H - 120 - bh, bw, bh + 120) }
   x.fillStyle = 'rgba(255,214,140,.5)'
   for (let i = 0; i < 160; i++) x.fillRect(rnd() * W, H - 120 - rnd() * 260, 3, 4)
-  const font = '"Zen Kaku Gothic New", sans-serif'
+  const font = '"Zen Kaku Gothic New", "Gothic A1", "Apple SD Gothic Neo", sans-serif'
   x.textAlign = 'center'
   const order = [1, 0, 2, 3], hs = [190, 250, 140, 95], xs = [116, 286, 456, 620], bw = 150
   order.forEach((ri, k) => {
@@ -581,7 +618,26 @@ $('btnAgain').onclick = () => startMatch()
 $('btnTitle').onclick = () => toTitle()
 $('btnHow').onclick = () => { Snd.init(); show('how') }
 for (const b of document.querySelectorAll('[data-close]')) b.onclick = () => show('title')
-$('btnLang').onclick = () => { lang = lang === 'ja' ? 'en' : 'ja'; store.set('tt.lang', lang); applyLang() }
+// 言語: ボタンを押すと 日本語/English/한국어 の一覧が開いて選ぶ。外を押すと閉じ、その1回は下に通さない（2026-12-02）
+const LANG_CODE = { ja: 'JA', en: 'EN', ko: '한국' }
+function langBtnHtml() { return '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;margin-right:4px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>' + LANG_CODE[lang] + '<i style="display:inline-block;margin-left:5px;vertical-align:2px;border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0;opacity:.8"></i>' }
+const langMenuEl = (() => {
+  const st = document.createElement('style'); st.textContent = '#langMenu{position:fixed;z-index:9999;display:flex;flex-direction:column;min-width:132px;background:rgba(24,22,28,.96);border:1px solid rgba(255,255,255,.35);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.5);overflow:hidden}#langMenu[hidden]{display:none}#langMenu button{height:44px;padding:0 16px;text-align:left;font-weight:700;font-size:15px;color:#fff;background:none;border:0;font-family:"Gothic A1","Apple SD Gothic Neo","Zen Kaku Gothic New","Hiragino Sans",sans-serif;cursor:pointer}#langMenu button+button{border-top:1px solid rgba(255,255,255,.15)}#langMenu button[aria-checked="true"]{background:rgba(255,255,255,.16)}#langMenu button[aria-checked="true"]::before{content:"";display:inline-block;width:6px;height:6px;margin:0 10px 2px -6px;border-radius:50%;background:#fff}'
+  document.head.appendChild(st)
+  const m = document.createElement('div'); m.id = 'langMenu'; m.hidden = true; m.setAttribute('role', 'menu')
+  m.innerHTML = '<button role="menuitemradio" data-l="ja">日本語</button><button role="menuitemradio" data-l="en">English</button><button role="menuitemradio" data-l="ko">한국어</button>'
+  document.body.appendChild(m); return m
+})()
+function langMenu(open) {
+  const b = $('btnLang')
+  if (open) { langMenuEl.hidden = false; const r = b.getBoundingClientRect(), h = langMenuEl.offsetHeight, w = langMenuEl.offsetWidth; langMenuEl.style.left = Math.max(6, Math.min(innerWidth - w - 6, r.right - w)) + 'px'; langMenuEl.style.top = (r.bottom + 4 + h > innerHeight ? Math.max(6, r.top - 4 - h) : r.bottom + 4) + 'px' } else langMenuEl.hidden = true
+  b.setAttribute('aria-expanded', String(open))
+}
+$('btnLang').setAttribute('aria-haspopup', 'true'); $('btnLang').setAttribute('aria-label', 'Language')
+$('btnLang').onclick = e => { e.stopPropagation(); langMenu(langMenuEl.hidden) }
+langMenuEl.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); lang = b.dataset.l; store.set('tt.lang', lang); langMenu(false); applyLang() }))
+document.addEventListener('click', e => { if (langMenuEl.hidden || e.target.closest('#langMenu,#bLang')) return; langMenu(false); e.preventDefault(); e.stopPropagation() }, true)
+
 $('btnMute').onclick = () => { Snd.init(); Snd.setMute(!Snd.muted); store.set('tt.mute', Snd.muted ? '1' : '0'); applyLang() }
 $('btnPause').onclick = () => setPause(true)
 $('btnResume').onclick = () => setPause(false)
@@ -770,6 +826,7 @@ function render(dt) {
 
 // ---------------------------------------------------------------- 検証用の窓口
 window.tt = {
+  T,
   get mode() { return mode }, log, LOOK, CARS, renderer, carsDraw, get m() { return m }, get me() { return me() }, TAG, RUN, world, camera, touchMode, COLORS, rayHit, cam, get level() { return level }, setLevel: l => { level = l; applyLevel() }, get gmode() { return gmode }, setMode: md => { gmode = md; applyLevel() }, lockTarget: () => m && lockTarget(m, me()),
   start: seed => startMatch(seed), toTitle, showResult, setLang: l => { lang = l; applyLang() }, get lang() { return lang },
   dbg: {
